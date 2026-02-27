@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Artists</title>
+</head>
+
+<body>
+
+<h1>Artists</h1>
+
+
+<div style="margin-bottom:40px">
+
+    <h2>{{.Name}}</h2>
+
+    <img src="{{.Image}}" width="200">
+
+    <p><strong>Formed:</strong> {{.CreationDate}}</p>
+    <p><strong>First Album:</strong> {{.FirstAlbum}}</p>
+
+    <h3>Members</h3>
+    <ul>
+        {{range .Members}}
+        <li>{{.}}</li>
+        {{end}}
+    </ul>
+
+</div>
+
+
+</body>
+</html>
