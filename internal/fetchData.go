@@ -19,6 +19,11 @@ type Artist struct {
 	Relations    string   `json:"relations"`
 }
 
+type RelationsData struct {
+	ID             int                 `json:"id"`
+	DatesLocations map[string][]string `json:"datesLocations"`
+}
+
 func GetAPIData(id string) (Artist, error) {
 	url := "https://groupietrackers.herokuapp.com/api/artists/" + id
 	var artist Artist
@@ -76,4 +81,24 @@ func GetArtistByName(name string) (Artist, error) {
 	}
 
 	return Artist{}, fmt.Errorf("artist not found")
+}
+
+func GetRelationsData(relationsURL string) (map[string][]string, error) {
+	var data RelationsData
+
+	resp, err := http.Get(relationsURL)
+	if err != nil {
+		fmt.Println("Error fetching relations:", err)
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+
+	err = json.NewDecoder(resp.Body).Decode(&data)
+	if err != nil {
+		fmt.Println("Error decoding relations:", err)
+		return nil, err
+	}
+
+	return data.DatesLocations, nil
 }
