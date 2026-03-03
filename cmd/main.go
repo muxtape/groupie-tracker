@@ -28,7 +28,7 @@ func main() {
 }
 
 func createTabs(artists []internal.Artist) ([][]internal.Artist, []int) {
-	const artistsPerTab = 6
+	const artistsPerTab = 10
 	var tabs [][]internal.Artist
 	var tabIndices []int
 
