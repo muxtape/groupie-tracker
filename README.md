@@ -1,7 +1,7 @@
 # Groupie Tracker
 
 Simple Go web‑server that lets you browse and search the
-[Groupie Tracker API](https://groupietrackers.herokuapp.com/api/) dataset.
+[Groupie Tracker API](https://groupietrackers.herokuapp.com/api) dataset.
 It pulls artist information from the public REST endpoints and renders
 two HTML templates (`home.html`, `result.html`) to display the data.
 
