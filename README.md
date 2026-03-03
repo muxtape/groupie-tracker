@@ -33,7 +33,7 @@ handlers defined in `internal`.
 ## Prerequisites
 
 * Go 1.25 or newer installed and on your `PATH`.
-* Network access to `https://groupietrackers.herokuapp.com/`.
+* Network access to `https://groupietrackers.herokuapp.com/api`.
 
 ## Build & run
 
