@@ -12,6 +12,7 @@ type PageData struct {
 	AllArtists []internal.Artist
 	Tabs       [][]internal.Artist
 	TabIndices []int
+	Relations  map[string][]string
 	Error      string
 }
 
@@ -82,8 +83,16 @@ func handleSearch(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Artist found
+	// retrieve relations information
+	relations, err := internal.GetRelationsData(artist.Relations)
+	if err != nil {
+		// if relations fail, just leave empty
+		relations = make(map[string][]string)
+	}
+
 	data := PageData{
-		Artist: artist,
+		Artist:    artist,
+		Relations: relations,
 	}
 
 	resultTemplate.Execute(w, data)
