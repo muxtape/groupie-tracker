@@ -24,27 +24,6 @@ type RelationsData struct {
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
 
-func GetAPIData(id string) (Artist, error) {
-	url := "https://groupietrackers.herokuapp.com/api/artists/" + id
-	var artist Artist
-
-	resp, err := http.Get(url)
-	if err != nil {
-		fmt.Println("Error fetching:", err)
-		return Artist{}, err
-	}
-
-	defer resp.Body.Close()
-
-	err = json.NewDecoder(resp.Body).Decode(&artist)
-	if err != nil {
-		fmt.Println("Error decoding:", err)
-		return Artist{}, err
-	}
-
-	return artist, nil
-}
-
 func GetAllArtists() ([]Artist, error) {
 	url := "https://groupietrackers.herokuapp.com/api/artists"
 	var artists []Artist
