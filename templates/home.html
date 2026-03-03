@@ -101,8 +101,17 @@
         .tabs-navigation {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 20px;
             margin-bottom: 30px;
+        }
+
+        .tab-counter {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #667eea;
+            min-width: 50px;
+            text-align: center;
         }
 
         .nav-button {
@@ -232,6 +241,7 @@
 
              <div class="tabs-navigation">
                 <button class="nav-button" onclick="previousTab()" id="prevBtn">← Previous</button>
+                <span class="tab-counter"><span id="currentTab">1</span>/<span id="totalTabsDisplay">1</span></span>
                 <button class="nav-button" onclick="nextTab()" id="nextBtn">Next →</button>
             </div>
         </div>
@@ -256,19 +266,20 @@
             // Update button states
             document.getElementById('prevBtn').disabled = currentTab === 0;
             document.getElementById('nextBtn').disabled = currentTab === totalTabs - 1;
+
+            // Update tab counter
+            document.getElementById('currentTab').textContent = currentTab + 1;
         }
 
         function previousTab() {
             if (currentTab > 0) {
                 showTab(currentTab - 1);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
         function nextTab() {
             if (currentTab < totalTabs - 1) {
                 showTab(currentTab + 1);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
@@ -278,6 +289,7 @@
 
         // Initialize buttons on page load
         window.addEventListener('load', function() {
+            document.getElementById('totalTabsDisplay').textContent = totalTabs;
             showTab(0);
         });
     </script>
